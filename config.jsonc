@@ -1,0 +1,78 @@
+{
+	"layer": "bottom",
+	"reload_style_on_change": true,
+	"modules-left": ["sway/workspaces"],
+	"modules-center": ["clock", "sway/mode"],
+	"modules-right": ["idle_inhibitor", "backlight", "battery", "pulseaudio", "pulseaudio/slider", "tray", "custom/notification"],
+	"backlight": {
+		"format": "{icon} {percent}%",
+		"format-icons": ["", ""]
+	},
+	"battery": {
+		"format": "{icon} {capacity}%",
+		"format-icons": ["", "", "", "", ""],
+		"interval": 1
+	},
+	"clock": {
+		"calendar": {
+			"format": {
+			    "months": "<span color='#888'><b>{}</b></span>",
+			    "weekdays": "<span color='#888'><b>{}</b></span>",
+			    "today": "<span color='#ffc000'><b>{}</b></span>"
+			},
+			"mode": "month",
+			"mode-mon-col": 3
+		},
+		"format": "{:%H:%M:%S}",
+		"interval": 1,
+		"tooltip-format": "<tt>{:%A, %B %d}\n\n{calendar}</tt>"
+	},
+	"custom/notification": {
+		"tooltip": false,
+		"format": "{icon}",
+		"format-icons": {
+			"notification": "  ",
+			"none": "  ",
+			"dnd-notification": "  ",
+			"dnd-none": "  ",
+			"inhibited-notification": "  ",
+			"inhibited-none": "  ",
+			"dnd-inhibited-notification": "  ",
+			"dnd-inhibited-none": "  "
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "swaync-client -t -sw",
+		"on-click-right": "swaync-client -d -sw",
+		"escape": true
+	},
+	"idle_inhibitor": {
+		"format": "{icon}",
+		"format-icons": {
+			"activated":   " ",
+			"deactivated": " "
+		}
+	},
+	"pulseaudio": {
+		"format": "{icon} {volume}%",
+		"format-bluetooth": "{icon} {volume}%",
+		"format-muted": "MUTED",
+		"format-icons": {
+			"headphone": "",
+			"hands-free": "",
+			"headset": "",
+			"phone": "",
+			"phone-muted": "",
+			"portable": "",
+			"car": "",
+			"default": ["", ""]
+		}
+	},
+	"sway/window": {
+		"max-length": 50
+	},
+	"tray": {
+		"spacing": 4
+	}
+}
